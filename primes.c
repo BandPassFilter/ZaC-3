@@ -169,6 +169,7 @@ void tab() {
 }
 
 void main() {
+    print_char(42);
     int a = 3;
     int b = 2;
     int c = 1;

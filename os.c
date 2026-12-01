@@ -10,7 +10,7 @@
 //   Normally in modern C you would use a function pointer, but I don't have function pointers implemented in my C compiler, so I use this
 //   method instead of just making my own special keywords.
 
-#include "bios.h"
+#include "emu_bios.h"
 #include "stdio_os.h"
 
 int get_int(char *shell_buf) {

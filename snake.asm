@@ -2991,8 +2991,8 @@ movi [fp + 8], r5 ;SET
 addi r5, r0, 20 ;GET
 movi [fp + 12], r5 ;SET
 
-addi r5, r0, 3392 ;GET_32
-lui r5, 3 ;GET_32
+addi r5, r0, 13568 ;GET_32
+lui r5, 12 ;GET_32
 movi [fp + 16], r5 ;SET
 
 addi r5, r0, 0 ;GET

@@ -2044,82 +2044,98 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             } else {
                 if (strcmp(current_node->ast_string, "+") == 0) { // add
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "add r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;ADD\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "add r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;ADD\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "add r%d, r%d, r%d ;ADD\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, "-") == 0) { // subtract
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "sub r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;SUB\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "sub r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;SUB\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "sub r%d, r%d, r%d ;SUB\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, "&") == 0) { // bitwise and
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "and r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;BITWISE_AND\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "and r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;BITWISE_AND\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "and r%d, r%d, r%d ;BITWISE_AND\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, "&&") == 0) { // logical and
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "and r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LOGICAL_AND\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "and r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LOGICAL_AND\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "and r%d, r%d, r%d ;LOGICAL_AND\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, "|") == 0) { // bitwise or
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "or r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LOGICAL_OR\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "or r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LOGICAL_OR\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "or r%d, r%d, r%d ;LOGICAL_OR\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, "||") == 0) { // logical or
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "or r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LOGICAL_OR\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "or r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LOGICAL_OR\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "or r%d, r%d, r%d ;LOGICAL_OR\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, "<<") == 0) { // left shift
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "sl r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LEFT_SHIFT\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "sl r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;LEFT_SHIFT\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "sl r%d, r%d, r%d ;LEFT_SHIFT\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, ">>") == 0) { // right shift
                     char buffer[300] = {0};
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "sr r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;RIGHT_SHIFT\n\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer, "add r2, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //extra_stuff->operator_stack_offset += -1;
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "sr r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;RIGHT_SHIFT\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "sr r%d, r%d, r%d ;RIGHT_SHIFT\n\n", extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-2, extra_stuff->operator_stack_offset-1);
+                    extra_stuff->operator_stack_offset += -2;
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else {
@@ -3002,13 +3018,16 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             sprintf(buffer+strlen(buffer), "subi sp, sp, %d\n", symbol_tables[2]->get(symbol_tables[2], current_node->ast_string));
             sprintf(buffer+strlen(buffer), "add fp, r0, sp\n");
         } else {
-            sprintf(buffer+strlen(buffer), "subi sp, sp, 4\n");
-            sprintf(buffer+strlen(buffer), "movi [sp + 0], fp\n"); 
-            sprintf(buffer+strlen(buffer), "subi sp, sp, 4\n");
-            sprintf(buffer+strlen(buffer), "movi [sp + 0], ra\n");
+            int local_var_total = symbol_tables[2]->get(symbol_tables[2], current_node->ast_string);
+            sprintf(buffer+strlen(buffer), "subi sp, sp, %d\n", 8+local_var_total);
+            //sprintf(buffer+strlen(buffer), "subi sp, sp, %d\n", local_var_total);
+            sprintf(buffer+strlen(buffer), "movi [sp + %d], fp\n", 4+local_var_total); 
+            //sprintf(buffer+strlen(buffer), "subi sp, sp, 4\n");
+            sprintf(buffer+strlen(buffer), "movi [sp + %d], ra\n", 0+local_var_total);
             if (symbol_tables[2]->get(symbol_tables[2], current_node->ast_string) > 0) {
-                sprintf(buffer+strlen(buffer), "subi sp, sp, %d\n", symbol_tables[2]->get(symbol_tables[2], current_node->ast_string));
+                //sprintf(buffer+strlen(buffer), "subi sp, sp, %d\n", symbol_tables[2]->get(symbol_tables[2], current_node->ast_string));
             }
+            //sprintf(buffer+strlen(buffer), "subi sp, sp, %d\n", local_var_total);
 
             sprintf(buffer+strlen(buffer), "add fp, r0, sp\n");
         }
@@ -3021,12 +3040,12 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             //sprintf(buffer+strlen(buffer), "add fp, r0, sp\n");
             sprintf(buffer_b, "halt\n");
         } else {
-            sprintf(buffer_b+strlen(buffer_b), "addi sp, sp, %d\n", symbol_tables[2]->get(symbol_tables[2], current_node->ast_string));
-            sprintf(buffer_b+strlen(buffer_b), "movi ra, [sp + 0]\n");
-            sprintf(buffer_b+strlen(buffer_b), "addi sp, sp, 4\n");
-            //sprintf(buffer_b+strlen(buffer_b), "add fp, r0, sp\n");
-            sprintf(buffer_b+strlen(buffer_b), "movi fp, [sp + 0]\n");
-            sprintf(buffer_b+strlen(buffer_b), "addi sp, sp, 4\n");
+            int local_var_total_restore = symbol_tables[2]->get(symbol_tables[2], current_node->ast_string);
+            sprintf(buffer_b+strlen(buffer_b), "addi sp, sp, %d\n", 4+4+local_var_total_restore);
+            sprintf(buffer_b+strlen(buffer_b), "movi ra, [sp + %d]\n", 65536-8);
+            //sprintf(buffer_b+strlen(buffer_b), "addi sp, sp, 4\n");
+            sprintf(buffer_b+strlen(buffer_b), "movi fp, [sp + %d]\n", 65536-4);
+            //sprintf(buffer_b+strlen(buffer_b), "addi sp, sp, 4\n");
             sprintf(buffer_b+strlen(buffer_b), "jr ra\n");
         }
         asm_list->append(asm_list, buffer_b);
@@ -3039,9 +3058,10 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
         char register_buf_pop[1000] = {0};
         int old_operator_stack_offset = extra_stuff->operator_stack_offset;
         // save registers
+        sprintf(register_buf+strlen(register_buf), "subi sp, sp, %d\n", (old_operator_stack_offset-2)*4);
         for (int i = 3; i <= old_operator_stack_offset; i++) {
-            sprintf(register_buf+strlen(register_buf), "subi sp, sp, 4\n");
-            sprintf(register_buf+strlen(register_buf), "movi [sp + 0], r%d ;REGISTER_SAVE_PUSH\n", i);
+            //sprintf(register_buf+strlen(register_buf), "subi sp, sp, 4\n");
+            sprintf(register_buf+strlen(register_buf), "movi [sp + %d], r%d ;REGISTER_SAVE_PUSH\n", (i-3)*4, i);
         }
         //asm_list->append(asm_list, register_buf);
         if (1) {
@@ -3075,10 +3095,11 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             
         }
         //sprintf(buffer+strlen(buffer), "add fp, r0, sp\n");
+        sprintf(register_buf_pop+strlen(register_buf_pop), "addi sp, sp, %d\n", (old_operator_stack_offset-2)*4);
         for (int i = old_operator_stack_offset; i >= 3; i--) {
             
-            sprintf(register_buf_pop+strlen(register_buf_pop), "movi r%d, [sp + 0] ;REGISTER_SAVE_POP\n", i);
-            sprintf(register_buf_pop+strlen(register_buf_pop), "addi sp, sp, 4\n");
+            sprintf(register_buf_pop+strlen(register_buf_pop), "movi r%d, [sp + %d] ;REGISTER_SAVE_POP\n", i, (i-3)*4);
+            //sprintf(register_buf_pop+strlen(register_buf_pop), "addi sp, sp, 4\n");
         }
         
         asm_list->append(asm_list, buffer);
@@ -5444,7 +5465,7 @@ int main(int argc, char* argv[]) {
     char *input_file_str;
     printf("ZaC-3 C Compiler\n");
     // Part 0 - initialisation
-    char *default_file = "syscall_test.c";
+    char *default_file = "primes.c";
     if (argc < 2) {
         input_file_str = default_file; // default filename for testing
     } else if (argc == 2) {
@@ -5593,7 +5614,7 @@ int main(int argc, char* argv[]) {
     printf("Complete\n\n");
     //pause();
     char asm_buffer[100];
-    sprintf(&asm_buffer, "asm %s", output_file_str);
-    system(asm_buffer);
+    //sprintf(&asm_buffer, "asm %s", output_file_str);
+    //system(asm_buffer);
     return 0;
 }

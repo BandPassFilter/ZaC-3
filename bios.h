@@ -1,12 +1,25 @@
 // Emulator BIOS
 
+// uart + 0 = read/write port
+// uart + 1 = instant character
+// uart + 2 = keyboard hit
+// uart + 3 = uart status register
+
+void wait_uart(int offset) {
+    char *uart = 1245184;
+    while (*(uart + offset) == 0) {
+    }
+}
+
 void print_char(char value) {
     char *uart = 1245184;
+    wait_uart(3);
     *uart = value;
 }
 
 char get_char() {
     char *uart = 1245184;
+    wait_uart(4);
     return *uart;
 }
 

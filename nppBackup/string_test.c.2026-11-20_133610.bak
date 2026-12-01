@@ -1,0 +1,9 @@
+
+void main() {
+    char *x = "Hello world\n";
+    char *uart = 0;
+    while (*x > 0) {
+        *uart = *x;
+        x = x + 1;
+    }
+}

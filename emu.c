@@ -101,7 +101,7 @@ int InitialiseSerialPort() {
     }
 }
 
-int serial_port_mode = 1;
+int serial_port_mode = 0;
 
 uint8_t ReadSerialPort() {
     if (!serial_port_mode) {
@@ -232,6 +232,8 @@ void HardDisk_Write(int address, uint32_t value) {
 // 0x0110 = Read 32-bit word from disk (128 32-bit words per seconds, or 512 bytes) (io_in)
 // 0x0110 = Write 32-bit word to disk (128 32-bit words per seconds, or 512 bytes) (io_out)
 // 0x0114 = Read status register
+
+// 0x0200 = ROM mode (0 = ROM, 1 = RAM)
 
 #define IO_BASE 0x130000
 
@@ -552,7 +554,7 @@ int main(int argc, char** argv) {
     // 10011 = JNZ J = Jump if not zero to J
     // 10100 = JNC J = Jump if not carry to J
     // 10101 = JAL J = Jump and link to J ($ra or A3 = return address of PC)
-    // 10110 = JR J = Jump register (such as $ra)
+    // 10110 = JR aaaaa = Jump register (such as $ra)
     // 10111 = SYSCALL aaaaa = Perform system call with register aaaaa as syscall number
     // 11000 = MVBI aaaaa [bbbbb i] = move indirect byte register + offset, b = [a + y] byte
     // 11001 = MVBI [bbbbb i] aaaaa = move indirect byte register + offset, memory[b + i] byte = a

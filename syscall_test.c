@@ -1,6 +1,6 @@
 #include "stdio.h"
 
-asm(".org 131072");
+//asm(".org 131072");
 
 void main() {
     char *debug = 9000000;

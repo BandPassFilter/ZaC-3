@@ -1,0 +1,28 @@
+lui fp, 3
+addi sp, r0, 65532
+lui sp, 3
+addi ssp, r0, 65532
+lui ssp, 4
+addi dp, r0, 0
+lui dp, 5
+lui io, 19
+
+jmp _main
+
+_main:
+subi sp, sp, 4
+add fp, r0, sp
+addi r4, r0, 0 ;GET_32
+lui r4, 19 ;GET_32
+addi r6, r6, 0
+
+_loop:
+addi r6, r6, 1
+addi r5, r0, 48 ;GET
+mvbi [r4 + 0], r6 ;SET
+subi r6, r6, 0
+jnz _loop
+
+halt
+
+halt

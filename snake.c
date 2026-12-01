@@ -123,7 +123,7 @@ void main() {
 
     int x = 20;
     int y = 20;
-    int gametick_period = 200000;
+    int gametick_period = 800000;
     int gametick_current = 0;
     char input = 0;
 

@@ -1,0 +1,46 @@
+def create_verilogROM(vfile, hfile):
+    """
+    create_verilogROM(file)
+    creates a verilog ROM binary file to be used in FPGA RTL simulation testbenches.
+
+    input: file = filename string for input binary file
+    output: testROM.v
+    """
+
+    # initialise header block
+    vfile.write("module testROM(clk, address, q);" + "\n")
+    vfile.write("\t" + "input clk;" + "\n" + "\t" + "input [12:0] address;" + "\n" + "\t" + "output reg [7:0] q;" + "\n" + "\t" + "\n")
+    vfile.write("\t" + "always @ (posedge clk) begin" + "\n")
+    vfile.write("\t" + "\t" + "q <= 0;" + "\n")
+    vfile.write("\t" + "\t" + "case(address)" + "\n")
+
+    # write main data loop
+    hfile.seek(0)
+    data = hfile.read()
+    byte = 0
+    line = ""
+    address = 0
+
+    if len(data) < 0x2000:
+        max_address = len(data)
+    else:
+        max_address = 0x2000
+
+    for i in range(0, max_address, 1):
+        line = "\t\t\t" + "13'h" + str(hex(address)[2:]) + ": q <= 8'h" + str(hex(data[i]))[2:] + ";" + "\n"
+        address += 1
+        vfile.write(line)
+
+    vfile.write("\t\t" + "endcase" + "\n")
+    vfile.write("\t" + "end" + "\n")
+    vfile.write("endmodule" + "\n")
+    vfile.close()
+    
+import sys
+#os.system('cls' if os.name == 'nt' else 'clear')
+args = sys.argv
+filename = args[1]
+
+output_filename = filename[:-4] + ".bin"
+v_filename = filename[:-4] + ".v"
+create_verilogROM(v_file, output_file)

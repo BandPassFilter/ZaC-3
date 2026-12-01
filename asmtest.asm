@@ -1,17 +1,16 @@
-lui fp, 3
-addi sp, r0, 65532
-lui sp, 3
-addi ssp, r0, 65532
-lui ssp, 4
-lui dp, 5
-lui io, 19
 
-jmp _main
 
-_main:
-subi sp, sp, 0
-add fp, r0, sp
-addi r1, r0, 131072 ;assembly_test
+addi r2, r0, 0
+mvbi r3, [r2 + 0]
+
+addi r2, r0, 1
+mvbi r4, [r2 + 0]
+
+addi r2, r0, 2
+mvbi r5, [r2 + 0]
+
+addi r2, r0, 3
+mvbi r6, [r2 + 0]
 
 halt
 

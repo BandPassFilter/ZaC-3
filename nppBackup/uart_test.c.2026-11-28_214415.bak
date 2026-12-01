@@ -1,0 +1,32 @@
+void print_char(char x) {
+    char *uart = 1245184;
+    *uart = x;
+}
+
+void main() {
+    char *test = 196608 + 1;
+    char *uart = 1245184;
+    
+    *test = 53;
+
+    *uart = 48;
+    *uart = 49;
+
+    char current_char;
+    current_char = 50;
+    *uart = current_char;
+
+    int current_int_char;
+    current_int_char = 51;
+    *uart = current_int_char;
+
+    *uart = 52;
+
+    *uart = *test;
+	
+	print_char(54);
+
+    *uart = 32;
+	
+	
+}
