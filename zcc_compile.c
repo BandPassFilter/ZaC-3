@@ -1760,6 +1760,7 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
     the stack grows downwards from 0xffff to 0x0000
     */
     if (current_node->type == AST_MAIN || current_node->type == AST_BODY) {
+        extra_stuff->operator_stack_offset = 3;
         if (current_node->type == AST_MAIN) {
             // setup registers
             /*asm_list->append(asm_list, "lui r0, 4\n");
@@ -2018,9 +2019,11 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
                     }
                     extra_stuff->operator_stack_offset += -1;
                     extra_stuff->operator_stack_offset += -1;
-                    sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
-                    sprintf(buffer+strlen(buffer), "add r1, r%i, r%i\n", 1, 2);
-                    sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;ADD_POINTER\n\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "add r1, r0, r%d\n", extra_stuff->operator_stack_offset);
+                    //sprintf(buffer+strlen(buffer), "add r1, r%i, r%i\n", 1, 2);
+                    //sprintf(buffer+strlen(buffer), "add r%d, r0, r1 ;ADD_POINTER\n\n", extra_stuff->operator_stack_offset);
+                    sprintf(buffer+strlen(buffer), "add r%d, r%d, r%d ;ADD_POINTER\n\n", extra_stuff->operator_stack_offset, extra_stuff->operator_stack_offset, 2);
+                    
                     extra_stuff->operator_stack_offset += 1;
                     operator->array = buffer;
                 } else if (strcmp(current_node->ast_string, "-") == 0) { // subtract
@@ -2267,7 +2270,7 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_true:\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "addi r%d, r0, 0\n", extra_stuff->operator_stack_offset);
-            sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
+            //sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_end:\n", *jmp_label);
             *jmp_label += 1;
 
@@ -2294,7 +2297,7 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_true:\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "addi r%d, r0, 0\n", extra_stuff->operator_stack_offset);
-            sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
+            //sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_end:\n", *jmp_label);
             *jmp_label += 1;
 
@@ -2323,7 +2326,7 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_true:\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "addi r%d, r0, 1\n", extra_stuff->operator_stack_offset);
-            sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
+            //sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_end:\n", *jmp_label);
             *jmp_label += 1;
 
@@ -2349,7 +2352,7 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_true:\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "addi r%d, r0, 0\n", extra_stuff->operator_stack_offset);
-            sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
+            //sprintf(buffer+strlen(buffer), "jmp %d_end\n", *jmp_label);
             sprintf(buffer+strlen(buffer), "%d_end:\n", *jmp_label);
             *jmp_label += 1;
             
@@ -3095,12 +3098,13 @@ void asm_generator_code_gen(AST_Node *current_node, CharAppendList *asm_list, Di
             
         }
         //sprintf(buffer+strlen(buffer), "add fp, r0, sp\n");
-        sprintf(register_buf_pop+strlen(register_buf_pop), "addi sp, sp, %d\n", (old_operator_stack_offset-2)*4);
+        
         for (int i = old_operator_stack_offset; i >= 3; i--) {
             
             sprintf(register_buf_pop+strlen(register_buf_pop), "movi r%d, [sp + %d] ;REGISTER_SAVE_POP\n", i, (i-3)*4);
             //sprintf(register_buf_pop+strlen(register_buf_pop), "addi sp, sp, 4\n");
         }
+        sprintf(register_buf_pop+strlen(register_buf_pop), "addi sp, sp, %d\n", (old_operator_stack_offset-2)*4);
         
         asm_list->append(asm_list, buffer);
         asm_list->append(asm_list, register_buf_pop);

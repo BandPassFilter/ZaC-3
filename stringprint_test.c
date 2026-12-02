@@ -15,8 +15,17 @@ void print(char *str) {
     }
 }
 
+void func() {
+	char *string_c = "Test string_c\n";
+    char *debug = 9000000;
+    //*debug = 0;
+	print(string_c);
+}
+
 void main() {
     char *string = "Test string\n";
     char *string_b = "Test string_b\n";
     print(string_b);
+	func();
+	
 }

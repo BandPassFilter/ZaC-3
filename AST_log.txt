@@ -6,7 +6,7 @@
 		* Function print_char
 			* Parameters
 				* Declaration char
-					* Identifier print_char_x Local
+					* Identifier print_char_value Local
 			* Body
 				* Declaration char
 					* Operator ~* Dereference
@@ -18,577 +18,10 @@
 				* SetVariable
 					* Operator =
 						* Operator ~* Dereference
-							* Identifier print_char_uart
-						* Identifier print_char_x
+							* Identifier print_char_uart Static
+						* Identifier print_char_value
 	* FunctionDeclaration void
-		* Function print_bcd
-			* Parameters
-				* Declaration int
-					* Identifier print_bcd_x Local
-			* Body
-				* Declaration int
-					* Identifier print_bcd_bcd_a Local
-				* Declaration int
-					* Identifier print_bcd_bcd_b Local
-				* Declaration int Local
-					* Identifier print_bcd_temp_x Local
-				* SetVariable
-					* Operator = Local
-						* Identifier print_bcd_temp_x
-						* Identifier print_bcd_x
-				* SetVariable Local
-					* Operator =
-						* Identifier print_bcd_bcd_a Static
-						* Literal 0
-				* SetVariable
-					* Operator =
-						* Identifier print_bcd_bcd_b Local
-						* Literal 0
-				* Declaration int
-					* Identifier print_bcd_bcd_a_carry Local
-					* Operator =
-						* Identifier print_bcd_bcd_a_carry Local
-						* Literal 0
-				* Declaration int
-					* Identifier print_bcd_bcd_b_carry Local
-					* Operator =
-						* Identifier print_bcd_bcd_b_carry
-						* Literal 0
-				* For
-					* Declaration int
-						* Identifier print_bcd_i Local
-						* Operator =
-							* Identifier print_bcd_i
-							* Literal 0
-					* Operator <
-						* Identifier print_bcd_i
-						* Literal 16 Static
-					* Operator = Local
-						* Identifier print_bcd_i
-						* Operator +
-							* Identifier print_bcd_i
-							* Literal 1
-					* Body Local
-						* If
-							* Operator >
-								* Operator &
-									* Identifier print_bcd_bcd_a
-									* Literal 15
-								* Literal 4
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_a
-										* Operator +
-											* Identifier print_bcd_bcd_a
-											* Literal 3
-						* If
-							* Operator >
-								* Operator &
-									* Identifier print_bcd_bcd_a
-									* Literal 240
-								* Literal 64
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_a
-										* Operator +
-											* Identifier print_bcd_bcd_a
-											* Literal 48
-						* If
-							* Operator >
-								* Operator &
-									* Identifier print_bcd_bcd_a
-									* Literal 3840
-								* Literal 1024
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_a
-										* Operator +
-											* Identifier print_bcd_bcd_a
-											* Literal 768
-						* If
-							* Operator >
-								* Operator &
-									* Identifier print_bcd_bcd_a
-									* Literal 61440
-								* Literal 16384
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_a
-										* Operator +
-											* Identifier print_bcd_bcd_a
-											* Literal 12288
-						* If
-							* Operator >
-								* Operator &
-									* Identifier print_bcd_bcd_b
-									* Literal 15
-								* Literal 4
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_b
-										* Operator +
-											* Identifier print_bcd_bcd_b
-											* Literal 3
-						* If
-							* Operator ==
-								* Operator &
-									* Identifier print_bcd_temp_x
-									* Literal 32768
-								* Literal 32768
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_a_carry
-										* Literal 1
-						* If
-							* Operator ==
-								* Operator &
-									* Identifier print_bcd_temp_x
-									* Literal 32768
-								* Literal 0
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_a_carry
-										* Literal 0
-						* If
-							* Operator ==
-								* Operator &
-									* Identifier print_bcd_bcd_a
-									* Literal 32768
-								* Literal 32768
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_b_carry
-										* Literal 1
-						* If
-							* Operator ==
-								* Operator &
-									* Identifier print_bcd_bcd_a
-									* Literal 32768
-								* Literal 0
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_bcd_b_carry
-										* Literal 0
-						* SetVariable
-							* Operator =
-								* Identifier print_bcd_temp_x
-								* Operator <<
-									* Identifier print_bcd_temp_x
-									* Literal 1
-						* SetVariable
-							* Operator =
-								* Identifier print_bcd_bcd_a
-								* Operator <<
-									* Identifier print_bcd_bcd_a
-									* Literal 1
-						* SetVariable
-							* Operator =
-								* Identifier print_bcd_bcd_a
-								* Operator |
-									* Identifier print_bcd_bcd_a
-									* Identifier print_bcd_bcd_a_carry
-						* SetVariable
-							* Operator =
-								* Identifier print_bcd_bcd_b
-								* Operator <<
-									* Identifier print_bcd_bcd_b
-									* Literal 1
-						* SetVariable
-							* Operator =
-								* Identifier print_bcd_bcd_b
-								* Operator |
-									* Identifier print_bcd_bcd_b
-									* Identifier print_bcd_bcd_b_carry
-				* Declaration char
-					* Identifier print_bcd_temp_print Local
-					* Operator =
-						* Identifier print_bcd_temp_print
-						* Literal 0
-				* Declaration int
-					* Identifier print_bcd_not_leading_zero Local
-					* Operator =
-						* Identifier print_bcd_not_leading_zero
-						* Literal 0
-				* SetVariable
-					* Operator =
-						* Identifier print_bcd_temp_print
-						* Operator +
-							* Operator &
-								* Identifier print_bcd_bcd_b
-								* Literal 15
-							* Literal 48
-				* If
-					* Operator !=
-						* Identifier print_bcd_temp_print
-						* Literal 48
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier print_bcd_not_leading_zero
-								* Literal 1
-						* FunctionCall print_char
-							* CallParameters
-								* Identifier print_bcd_temp_print
-				* If
-					* Operator &&
-						* Operator ==
-							* Identifier print_bcd_temp_print
-							* Literal 48
-						* Operator ==
-							* Identifier print_bcd_not_leading_zero
-							* Literal 1
-					* Body
-						* FunctionCall print_char
-							* CallParameters
-								* Identifier print_bcd_temp_print
-				* For
-					* SetVariable
-						* Operator =
-							* Identifier print_bcd_i
-							* Literal 16
-					* Operator >
-						* Identifier print_bcd_i
-						* Literal 0
-					* Operator =
-						* Identifier print_bcd_i
-						* Operator -
-							* Identifier print_bcd_i
-							* Literal 4
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier print_bcd_temp_print
-								* Operator +
-									* Operator &
-										* Operator >>
-											* Identifier print_bcd_bcd_a
-											* Operator -
-												* Identifier print_bcd_i
-												* Literal 4
-										* Literal 15
-									* Literal 48
-						* If
-							* Operator !=
-								* Identifier print_bcd_temp_print
-								* Literal 48
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier print_bcd_not_leading_zero
-										* Literal 1
-								* FunctionCall print_char
-									* CallParameters
-										* Identifier print_bcd_temp_print
-						* If
-							* Operator &&
-								* Operator ==
-									* Identifier print_bcd_temp_print
-									* Literal 48
-								* Operator ==
-									* Identifier print_bcd_not_leading_zero
-									* Literal 1
-							* Body
-								* FunctionCall print_char
-									* CallParameters
-										* Identifier print_bcd_temp_print
-	* FunctionDeclaration void
-		* Function print_hex
-			* Parameters
-				* Declaration int
-					* Identifier print_hex_x Local
-			* Body
-				* Declaration char
-					* Identifier print_hex_temp Local
-				* Declaration char
-					* Identifier print_hex_temp_b Local
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator >>
-							* Identifier print_hex_x
-							* Literal 12
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator &
-							* Identifier print_hex_temp
-							* Literal 15
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp_b
-						* Identifier print_hex_temp
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator +
-							* Identifier print_hex_temp_b
-							* Literal 48
-				* If
-					* Operator >
-						* Identifier print_hex_temp_b
-						* Literal 9
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier print_hex_temp
-								* Operator +
-									* Identifier print_hex_temp_b
-									* Literal 55
-				* FunctionCall print_char
-					* CallParameters
-						* Identifier print_hex_temp
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator >>
-							* Identifier print_hex_x
-							* Literal 8
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator &
-							* Identifier print_hex_temp
-							* Literal 15
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp_b
-						* Identifier print_hex_temp
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator +
-							* Identifier print_hex_temp_b
-							* Literal 48
-				* If
-					* Operator >
-						* Identifier print_hex_temp_b
-						* Literal 9
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier print_hex_temp
-								* Operator +
-									* Identifier print_hex_temp_b
-									* Literal 55
-				* FunctionCall print_char
-					* CallParameters
-						* Identifier print_hex_temp
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator >>
-							* Identifier print_hex_x
-							* Literal 4
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator &
-							* Identifier print_hex_temp
-							* Literal 15
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp_b
-						* Identifier print_hex_temp
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator +
-							* Identifier print_hex_temp_b
-							* Literal 48
-				* If
-					* Operator >
-						* Identifier print_hex_temp_b
-						* Literal 9
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier print_hex_temp
-								* Operator +
-									* Identifier print_hex_temp_b
-									* Literal 55
-				* FunctionCall print_char
-					* CallParameters
-						* Identifier print_hex_temp
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Identifier print_hex_x
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator &
-							* Identifier print_hex_temp
-							* Literal 15
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp_b
-						* Identifier print_hex_temp
-				* SetVariable
-					* Operator =
-						* Identifier print_hex_temp
-						* Operator +
-							* Identifier print_hex_temp_b
-							* Literal 48
-				* If
-					* Operator >
-						* Identifier print_hex_temp_b
-						* Literal 9
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier print_hex_temp
-								* Operator +
-									* Identifier print_hex_temp_b
-									* Literal 55
-				* FunctionCall print_char
-					* CallParameters
-						* Identifier print_hex_temp
-	* FunctionDeclaration void
-		* Function cr
-			* Parameters
-			* Body
-				* Declaration char
-					* Identifier cr_temp Local
-					* Operator =
-						* Identifier cr_temp
-						* Literal 10
-				* FunctionCall print_char
-					* CallParameters
-						* Identifier cr_temp
-				* SetVariable
-					* Operator =
-						* Identifier cr_temp
-						* Literal 13
-				* FunctionCall print_char
-					* CallParameters
-						* Identifier cr_temp
-	* FunctionDeclaration int
-		* Function multiply
-			* Parameters
-				* Declaration int
-					* Identifier multiply_a Local
-				* Declaration int
-					* Identifier multiply_b Local
-			* Body
-				* Declaration int
-					* Identifier multiply_result Local
-					* Operator =
-						* Identifier multiply_result
-						* Literal 0
-				* For
-					* Declaration int
-						* Identifier multiply_i Local
-						* Operator =
-							* Identifier multiply_i
-							* Literal 0
-					* Operator <
-						* Identifier multiply_i
-						* Identifier multiply_b
-					* Operator =
-						* Identifier multiply_i
-						* Operator +
-							* Identifier multiply_i
-							* Literal 1
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier multiply_result
-								* Operator +
-									* Identifier multiply_result
-									* Identifier multiply_a
-				* Return
-					* Identifier multiply_result
-	* FunctionDeclaration int
-		* Function divide
-			* Parameters
-				* Declaration int
-					* Identifier divide_a Local
-				* Declaration int
-					* Identifier divide_b Local
-			* Body
-				* Declaration int
-					* Identifier divide_result Local
-					* Operator =
-						* Identifier divide_result
-						* Literal 0
-				* Declaration int
-					* Identifier divide_diff Local
-					* Operator =
-						* Identifier divide_diff
-						* Identifier divide_a
-				* While
-					* Operator <
-						* Identifier divide_diff
-						* Literal 32768
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier divide_diff
-								* Operator -
-									* Identifier divide_diff
-									* Identifier divide_b
-						* SetVariable
-							* Operator =
-								* Identifier divide_result
-								* Operator +
-									* Identifier divide_result
-									* Literal 1
-				* Return
-					* Identifier divide_result
-	* FunctionDeclaration int
-		* Function mod
-			* Parameters
-				* Declaration int
-					* Identifier mod_a Local
-				* Declaration int
-					* Identifier mod_b Local
-			* Body
-				* Declaration int
-					* Identifier mod_result Local
-					* Operator =
-						* Identifier mod_result
-						* Literal 0
-				* Declaration int
-					* Identifier mod_diff Local
-					* Operator =
-						* Identifier mod_diff
-						* Identifier mod_a
-				* While
-					* Operator <
-						* Identifier mod_diff
-						* Literal 32768
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier mod_diff
-								* Operator -
-									* Identifier mod_diff
-									* Identifier mod_b
-						* SetVariable
-							* Operator =
-								* Identifier mod_result
-								* Operator +
-									* Identifier mod_result
-									* Literal 1
-				* SetVariable
-					* Operator =
-						* Identifier mod_result
-						* Operator +
-							* Identifier mod_diff
-							* Identifier mod_b
-				* Return
-					* Identifier mod_result
-	* FunctionDeclaration void
-		* Function print
+		* Function print Local
 			* Parameters
 				* Declaration char
 					* Operator ~* Dereference
@@ -599,15 +32,15 @@
 						* Identifier print_uart Local
 					* Operator =
 						* Operator ~* Dereference
-							* Identifier print_uart
+							* Identifier print_uart Static
 						* Literal32 1245184
-				* Declaration char
+				* Declaration char Local
 					* Identifier print_current_char Local
 				* While
 					* Operator >
-						* Operator ~* Dereference
+						* Operator ~* Dereference Static
 							* Identifier print_str
-						* Literal 0
+						* Literal 0 Local
 					* Body
 						* SetVariable
 							* Operator =
@@ -617,142 +50,563 @@
 						* FunctionCall print_char
 							* CallParameters
 								* Identifier print_current_char
-						* SetVariable
+						* SetVariable Local
 							* Operator =
 								* Identifier print_str
 								* Operator +
 									* Identifier print_str
-									* Literal 1
+									* Literal 1 Local
 	* FunctionDeclaration void
-		* Function tab
+		* Function print_hex_byte
+			* Parameters
+				* Declaration char
+					* Identifier print_hex_byte_x Local
+			* Body
+				* Declaration char
+					* Identifier print_hex_byte_temp Local
+				* Declaration char
+					* Identifier print_hex_byte_temp_b Local
+				* For
+					* Declaration int Static
+						* Identifier print_hex_byte_i Local
+						* Operator =
+							* Identifier print_hex_byte_i
+							* Literal 8
+					* Operator > Local
+						* Identifier print_hex_byte_i
+						* Literal 0
+					* Operator = Static
+						* Identifier print_hex_byte_i
+						* Operator -
+							* Identifier print_hex_byte_i
+							* Literal 4 Local
+					* Body
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_byte_temp
+								* Operator >>
+									* Identifier print_hex_byte_x
+									* Operator -
+										* Identifier print_hex_byte_i
+										* Literal 4
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_byte_temp
+								* Operator &
+									* Identifier print_hex_byte_temp
+									* Literal 15
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_byte_temp_b
+								* Identifier print_hex_byte_temp
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_byte_temp
+								* Operator +
+									* Identifier print_hex_byte_temp_b
+									* Literal 48
+						* If
+							* Operator >
+								* Identifier print_hex_byte_temp_b
+								* Literal 9
+							* Body
+								* SetVariable
+									* Operator =
+										* Identifier print_hex_byte_temp
+										* Operator +
+											* Identifier print_hex_byte_temp_b
+											* Literal 55
+						* FunctionCall print_char
+							* CallParameters
+								* Identifier print_hex_byte_temp
+	* FunctionDeclaration void
+		* Function print_hex
+			* Parameters
+				* Declaration int
+					* Identifier print_hex_x Local
+			* Body
+				* Declaration char
+					* Identifier print_hex_temp Local
+				* Declaration char
+					* Identifier print_hex_temp_b Local
+				* For
+					* Declaration int
+						* Identifier print_hex_i Local
+						* Operator =
+							* Identifier print_hex_i
+							* Literal 16
+					* Operator >
+						* Identifier print_hex_i
+						* Literal 0
+					* Operator =
+						* Identifier print_hex_i
+						* Operator -
+							* Identifier print_hex_i
+							* Literal 4
+					* Body
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_temp
+								* Operator >>
+									* Identifier print_hex_x
+									* Operator -
+										* Identifier print_hex_i
+										* Literal 4
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_temp
+								* Operator &
+									* Identifier print_hex_temp
+									* Literal 15
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_temp_b
+								* Identifier print_hex_temp
+						* SetVariable
+							* Operator =
+								* Identifier print_hex_temp
+								* Operator +
+									* Identifier print_hex_temp_b
+									* Literal 48
+						* If
+							* Operator >
+								* Identifier print_hex_temp_b
+								* Literal 9
+							* Body
+								* SetVariable
+									* Operator =
+										* Identifier print_hex_temp
+										* Operator +
+											* Identifier print_hex_temp_b
+											* Literal 55
+						* FunctionCall print_char
+							* CallParameters
+								* Identifier print_hex_temp
+	* FunctionDeclaration void
+		* Function print_int_hex
+			* Parameters
+				* Declaration int
+					* Identifier print_int_hex_x Local
+			* Body
+				* FunctionCall print_hex
+					* CallParameters
+						* Operator >>
+							* Identifier print_int_hex_x
+							* Literal 16
+				* FunctionCall print_hex
+					* CallParameters
+						* Operator &
+							* Identifier print_int_hex_x
+							* Literal 65535
+	* FunctionDeclaration void
+		* Function wait_uart
+			* Parameters
+				* Declaration int
+					* Identifier wait_uart_offset Local
+			* Body
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier wait_uart_uart Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier wait_uart_uart
+						* Literal32 1245184
+				* While
+					* Operator ==
+						* Operator ~* Dereference
+							* Operator +
+								* Identifier wait_uart_uart
+								* Identifier wait_uart_offset
+						* Literal 0
+					* Body
+	* FunctionDeclaration char
+		* Function get_char
 			* Parameters
 			* Body
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier get_char_uart Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier get_char_uart
+						* Literal32 1245184
+				* FunctionCall wait_uart
+					* CallParameters
+						* Literal 3
+				* Declaration char
+					* Identifier get_char_return_char Local
+					* Operator =
+						* Identifier get_char_return_char
+						* Operator ~* Dereference
+							* Identifier get_char_uart
+				* SetVariable
+					* Operator =
+						* Operator ~* Dereference
+							* Operator +
+								* Identifier get_char_uart
+								* Literal 1
+						* Literal 0
+				* Return
+					* Identifier get_char_return_char
+	* FunctionDeclaration int
+		* Function get_hex_int
+			* Parameters
+				* Declaration char
+					* Identifier get_hex_int_c Local
+			* Body
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier get_hex_int_debug Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier get_hex_int_debug
+						* Literal32 9000000
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier get_hex_int_hex_to_dec Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier get_hex_int_hex_to_dec
+						* String string_1: "0123456789       :;<=>?" Static
+				* Declaration int
+					* Identifier get_hex_int_number Local
+					* Operator =
+						* Identifier get_hex_int_number
+						* Operator -
+							* Operator ~* Dereference
+								* Operator -
+									* Operator +
+										* Identifier get_hex_int_hex_to_dec
+										* Identifier get_hex_int_c
+									* Literal 48
+							* Literal 48
+				* Return
+					* Identifier get_hex_int_number
+	* FunctionDeclaration void
+		* Function makeUppercase
+			* Parameters
+				* Declaration char
+					* Identifier makeUppercase_character Local
+			* Body
+				* Declaration int
+					* Identifier makeUppercase_i Local
+					* Operator =
+						* Identifier makeUppercase_i
+						* Literal 0
+				* If
+					* Operator &&
+						* Operator >
+							* Identifier makeUppercase_character
+							* Literal 96
+						* Operator <
+							* Identifier makeUppercase_character
+							* Literal 123
+					* Body
+						* Return
+							* Operator -
+								* Identifier makeUppercase_character
+								* Literal 32
+				* Return
+					* Identifier makeUppercase_character
+	* FunctionDeclaration void
+		* Function write_command
+			* Parameters
+			* Body
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier write_command_write_str Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier write_command_write_str
+						* String string_2: "write command detected\n" Static
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier write_command_cr Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier write_command_cr
+						* String string_3: "\n" Static
+				* FunctionCall print
+					* CallParameters
+						* Identifier write_command_write_str
+				* Declaration int
+					* Identifier write_command_input_a Local
+					* Operator =
+						* Identifier write_command_input_a
+						* Literal 0
+				* SetVariable
+					* Operator =
+						* Identifier write_command_input_a
+						* Literal 0
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier write_command_write_ptr Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier write_command_write_ptr
+						* Identifier write_command_input_a
+				* Declaration int
+					* Identifier write_command_display_ptr Local
+					* Operator =
+						* Identifier write_command_display_ptr
+						* Identifier write_command_write_ptr
+				* Declaration char
+					* Identifier write_command_write_value Local
+					* Operator =
+						* Identifier write_command_write_value
+						* Literal 0
+				* Declaration int
+					* Identifier write_command_run Local
+					* Operator =
+						* Identifier write_command_run
+						* Literal 1
+				* Declaration char
+					* Identifier write_command_input_char_a Local
+					* Operator =
+						* Identifier write_command_input_char_a
+						* Literal 0
+				* Declaration char
+					* Identifier write_command_input_char_b Local
+					* Operator =
+						* Identifier write_command_input_char_b
+						* Literal 0
+				* Declaration char
+					* Identifier write_command_input_char_c Local
+					* Operator =
+						* Identifier write_command_input_char_c
+						* Literal 0
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier write_command_hex_to_dec Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier write_command_hex_to_dec
+						* String string_4: "0123456789       :;<=>?" Static
+				* FunctionCall print_int_hex
+					* CallParameters
+						* Identifier write_command_display_ptr
 				* FunctionCall print_char
 					* CallParameters
-						* Literal 9
+						* Literal 32
+				* FunctionCall print_hex_byte
+					* CallParameters
+						* Operator ~* Dereference
+							* Identifier write_command_write_ptr
+				* FunctionCall print_char
+					* CallParameters
+						* Literal 58
+				* FunctionCall print_char
+					* CallParameters
+						* Literal 32
+				* FunctionCall print
+					* CallParameters
+						* Identifier write_command_cr
+				* While
+					* Operator ==
+						* Identifier write_command_run
+						* Literal 1
+					* Body
+						* If
+							* Operator ==
+								* Identifier write_command_run
+								* Literal 1
+							* Body
+								* SetVariable
+									* Operator =
+										* Identifier write_command_input_char_a
+										* FunctionCall get_char
+											* CallParameters
+												* Void
+						* If
+							* Operator ==
+								* Identifier write_command_input_char_a
+								* Literal 13
+							* Body
+								* SetVariable
+									* Operator =
+										* Identifier write_command_run
+										* Literal 0
+						* If
+							* Operator ==
+								* Identifier write_command_run
+								* Literal 1
+							* Body
+								* SetVariable
+									* Operator =
+										* Identifier write_command_input_char_b
+										* FunctionCall get_char
+											* CallParameters
+												* Void
+						* SetVariable
+							* Operator =
+								* Identifier write_command_input_char_c
+								* FunctionCall get_char
+									* CallParameters
+										* Void
+						* If
+							* Operator ==
+								* Identifier write_command_input_char_c
+								* Literal 13
+							* Body
+								* SetVariable
+									* Operator =
+										* Identifier write_command_run
+										* Literal 0
+						* If
+							* Operator ==
+								* Identifier write_command_run
+								* Literal 1
+							* Body
+								* FunctionCall print_char
+									* CallParameters
+										* Literal 32
+								* SetVariable
+									* Operator =
+										* Identifier write_command_write_value
+										* Literal 0
+								* SetVariable
+									* Operator =
+										* Identifier write_command_write_value
+										* Operator <<
+											* FunctionCall get_hex_int
+												* CallParameters
+													* Identifier write_command_input_char_a
+											* Literal 4
+								* SetVariable
+									* Operator =
+										* Identifier write_command_write_value
+										* Operator +
+											* Identifier write_command_write_value
+											* FunctionCall get_hex_int
+												* CallParameters
+													* Identifier write_command_input_char_b
+								* SetVariable
+									* Operator =
+										* Operator ~* Dereference
+											* Identifier write_command_write_ptr
+										* Identifier write_command_write_value
+								* Declaration char
+									* Identifier write_command_test_write Local
+								* SetVariable
+									* Operator =
+										* Identifier write_command_test_write
+										* Operator ~* Dereference
+											* Identifier write_command_write_ptr
+								* FunctionCall print_hex_byte
+									* CallParameters
+										* Identifier write_command_test_write
+								* SetVariable
+									* Operator =
+										* Identifier write_command_write_ptr
+										* Operator +
+											* Identifier write_command_write_ptr
+											* Literal 1
+	* FunctionDeclaration void
+		* Function reset
+			* Parameters
+			* Body
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier reset_uart Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier reset_uart
+						* Literal32 1245184
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier reset_reset_start Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier reset_reset_start
+						* Literal 0
+				* For
+					* Declaration int
+						* Identifier reset_i Local
+						* Operator =
+							* Identifier reset_i
+							* Literal 0
+					* Operator <
+						* Identifier reset_i
+						* Literal32 131072
+					* Operator =
+						* Identifier reset_i
+						* Operator +
+							* Identifier reset_i
+							* Literal 1
+					* Body
+						* SetVariable
+							* Operator =
+								* Operator ~* Dereference
+									* Operator +
+										* Identifier reset_reset_start
+										* Identifier reset_i
+								* Operator ~* Dereference
+									* Operator +
+										* Identifier reset_reset_start
+										* Identifier reset_i
 	* FunctionDeclaration void
 		* Function main
 			* Parameters
 			* Body
-				* FunctionCall print_char
-					* CallParameters
-						* Literal 42
-				* Declaration int
-					* Identifier main_a Local
-					* Operator =
-						* Identifier main_a
-						* Literal 3
-				* Declaration int
-					* Identifier main_b Local
-					* Operator =
-						* Identifier main_b
-						* Literal 2
-				* Declaration int
-					* Identifier main_c Local
-					* Operator =
-						* Identifier main_c
-						* Literal 1
-				* Declaration int
-					* Identifier main_col Local
-					* Operator =
-						* Identifier main_col
-						* Literal 0
-				* FunctionCall cr
-					* CallParameters
-						* Void
-				* Declaration int
-					* Identifier main_not_prime Local
-					* Operator =
-						* Identifier main_not_prime
-						* Literal 0
-				* Declaration char
-					* Operator ~* Dereference
-						* Identifier main_end_str Local
+				* SetVariable
 					* Operator =
 						* Operator ~* Dereference
-							* Identifier main_end_str
-						* String string_1: "Finished!\n" Static
-				* While
-					* Operator <
-						* Identifier main_a
-						* Literal 32768
-					* Body
-						* SetVariable
-							* Operator =
-								* Identifier main_not_prime
-								* Literal 0
-						* While
-							* Operator <
-								* Identifier main_b
-								* Operator >>
-									* Identifier main_a
-									* Literal 1
-							* Body
-								* SetVariable
-									* Operator =
-										* Identifier main_c
-										* FunctionCall mod
-											* CallParameters
-												* Identifier main_a
-												* Identifier main_b
-								* If
-									* Operator ==
-										* Identifier main_c
-										* Literal 0
-									* Body
-										* SetVariable
-											* Operator =
-												* Identifier main_not_prime
-												* Literal 1
-								* SetVariable
-									* Operator =
-										* Identifier main_b
-										* Operator +
-											* Identifier main_b
-											* Literal 1
-						* If
-							* Operator ==
-								* Identifier main_not_prime
-								* Literal 0
-							* Body
-								* FunctionCall print_bcd
-									* CallParameters
-										* Identifier main_a
-								* FunctionCall tab
-									* CallParameters
-										* Void
-								* SetVariable
-									* Operator =
-										* Identifier main_col
-										* Operator +
-											* Identifier main_col
-											* Literal 1
-								* If
-									* Operator ==
-										* Identifier main_col
-										* Literal 8
-									* Body
-										* FunctionCall cr
-											* CallParameters
-												* Void
-										* SetVariable
-											* Operator =
-												* Identifier main_col
-												* Literal 0
-						* SetVariable
-							* Operator =
-								* Identifier main_a
-								* Operator +
-									* Identifier main_a
-									* Literal 1
-						* SetVariable
-							* Operator =
-								* Identifier main_b
-								* Literal 2
-				* FunctionCall cr
+							* Operator +
+								* Identifier main_uart
+								* Literal 512
+						* Literal 1
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier main_uart Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier main_uart
+						* Literal32 1245184
+				* SetVariable
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier main_uart
+						* Literal 42
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier main_serial_boot_str Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier main_serial_boot_str
+						* String string_5: "Serial boot\n" Static
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier main_run_str Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier main_run_str
+						* String string_6: "Running in RAM\n" Static
+				* Declaration char
+					* Operator ~* Dereference
+						* Identifier main_run_str_2 Local
+					* Operator =
+						* Operator ~* Dereference
+							* Identifier main_run_str_2
+						* String string_7: "Running in RAM\n" Static
+				* FunctionCall print
+					* CallParameters
+						* Identifier main_serial_boot_str
+				* FunctionCall write_command
 					* CallParameters
 						* Void
 				* FunctionCall print
 					* CallParameters
-						* Identifier main_end_str
+						* Identifier main_run_str
+				* SetVariable
+					* Operator =
+						* Operator ~* Dereference
+							* Operator +
+								* Identifier main_uart
+								* Literal 512
+						* Literal 1
+				* Asm
+					* String string_8: "jmp 0" Static
+				* FunctionCall print
+					* CallParameters
+						* Identifier main_run_str_2
 * End

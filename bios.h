@@ -13,14 +13,16 @@ void wait_uart(int offset) {
 
 void print_char(char value) {
     char *uart = 1245184;
-    wait_uart(3);
+    //wait_uart(3);
     *uart = value;
 }
 
 char get_char() {
     char *uart = 1245184;
-    wait_uart(4);
-    return *uart;
+    wait_uart(3);
+	char return_char = *uart;
+	*(uart + 1) = 0;
+    return return_char;
 }
 
 char get_char_instant() {

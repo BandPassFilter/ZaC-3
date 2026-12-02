@@ -64,6 +64,8 @@ char get_char() {
 }
 
 int get_hex_int(char c) {
+    char *debug = 9000000;
+    //*debug = 0;
     char *hex_to_dec = "0123456789       :;<=>?";
     int number = *(hex_to_dec + c - 48) - 48;
     return number;

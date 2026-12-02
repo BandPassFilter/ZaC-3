@@ -9,16 +9,14 @@ lui io, 19
 
 jmp _main
 
-.org 131072
-
 _print_char:
 subi sp, sp, 12
 movi [sp + 8], fp
 movi [sp + 4], ra
 add fp, r0, sp
-addi r4, r0, 0 ;GET_32
-lui r4, 19 ;GET_32
-movi [fp + 0], r4 ;SET
+addi r3, r0, 0 ;GET_32
+lui r3, 19 ;GET_32
+movi [fp + 0], r3 ;SET
 
 mvbi r4, [fp + 12] ;/GET
 movi r5, [fp + 0] ;GET
@@ -74,21 +72,21 @@ sub r1, r1, r0
 jz 0_false
 
 ;for_body
-movi r4, [fp + 0] ;GET
-addi r5, r0, 15 ;GET
-and r4, r4, r5 ;BITWISE_AND
+movi r3, [fp + 0] ;GET
+addi r4, r0, 15 ;GET
+and r3, r3, r4 ;BITWISE_AND
 
-addi r5, r0, 4 ;GET
-sub r1, r5, r4
+addi r4, r0, 4 ;GET
+sub r1, r4, r3
 jc 1_true
 jz 1_false
-addi r4, r0, 1
+addi r3, r0, 1
 jmp 1_end
 1_true:
-addi r4, r0, 0
+addi r3, r0, 0
 jmp 1_end
 1_end:
-sub r4, r4, r0
+sub r3, r3, r0
 jz 1_false
 movi r4, [fp + 0] ;GET
 addi r5, r0, 3 ;GET
@@ -353,9 +351,9 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 10_false:
@@ -384,19 +382,17 @@ and r4, r4, r5 ;LOGICAL_AND
 
 sub r4, r4, r0
 jz 11_false
-subi sp, sp, 8
-movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 subi sp, sp, 4
-mvbi r4, [fp + 24] ;GET_MEMORY
-mvbi [sp + 0], r4 ;SET
+movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
+subi sp, sp, 4
+mvbi r3, [fp + 24] ;GET_MEMORY
+mvbi [sp + 0], r3 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
 11_false:
 
@@ -461,9 +457,9 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 14_false:
@@ -492,19 +488,17 @@ and r4, r4, r5 ;LOGICAL_AND
 
 sub r4, r4, r0
 jz 15_false
-subi sp, sp, 8
-movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 subi sp, sp, 4
-mvbi r4, [fp + 24] ;GET_MEMORY
-mvbi [sp + 0], r4 ;SET
+movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
+subi sp, sp, 4
+mvbi r3, [fp + 24] ;GET_MEMORY
+mvbi [sp + 0], r3 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
 15_false:
 
@@ -581,9 +575,9 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 movi r4, [fp + 16] ;GET
@@ -637,9 +631,9 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 movi r4, [fp + 16] ;GET
@@ -693,9 +687,9 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 movi r4, [fp + 16] ;GET
@@ -746,9 +740,9 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 addi sp, sp, 16
@@ -761,22 +755,20 @@ subi sp, sp, 12
 movi [sp + 8], fp
 movi [sp + 4], ra
 add fp, r0, sp
-addi r4, r0, 10 ;GET
-mvbi [fp + 0], r4 ;SET
+addi r3, r0, 10 ;GET
+mvbi [fp + 0], r3 ;SET
 
-subi sp, sp, 8
-movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 subi sp, sp, 4
-mvbi r4, [fp + 0] ;GET_MEMORY
-mvbi [sp + 0], r4 ;SET
+movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
+subi sp, sp, 4
+mvbi r3, [fp + 0] ;GET_MEMORY
+mvbi [sp + 0], r3 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
 addi r4, r0, 13 ;GET
 mvbi [fp + 0], r4 ;SET
@@ -790,9 +782,9 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 addi sp, sp, 12
@@ -805,8 +797,8 @@ subi sp, sp, 16
 movi [sp + 12], fp
 movi [sp + 8], ra
 add fp, r0, sp
-addi r4, r0, 0 ;GET
-movi [fp + 0], r4 ;SET
+addi r3, r0, 0 ;GET
+movi [fp + 0], r3 ;SET
 
 
 ;for_init
@@ -865,25 +857,25 @@ subi sp, sp, 16
 movi [sp + 12], fp
 movi [sp + 8], ra
 add fp, r0, sp
-addi r5, r0, 0 ;GET
-movi [fp + 0], r5 ;SET
+addi r3, r0, 0 ;GET
+movi [fp + 0], r3 ;SET
 
-movi r5, [fp + 16] ;GET
-movi [fp + 4], r5 ;SET
+movi r3, [fp + 16] ;GET
+movi [fp + 4], r3 ;SET
 
 22_start:
-movi r5, [fp + 4] ;GET
-addi r6, r0, 32768 ;GET
-sub r1, r5, r6
+movi r3, [fp + 4] ;GET
+addi r4, r0, 32768 ;GET
+sub r1, r3, r4
 jc 22_true
 jz 22_false
-addi r5, r0, 1
+addi r3, r0, 1
 jmp 22_end
 22_true:
-addi r5, r0, 0
+addi r3, r0, 0
 jmp 22_end
 22_end:
-sub r5, r5, r0
+sub r3, r3, r0
 jz 22_false
 movi r4, [fp + 4] ;GET
 movi r5, [fp + 20] ;GET
@@ -919,25 +911,25 @@ subi sp, sp, 16
 movi [sp + 12], fp
 movi [sp + 8], ra
 add fp, r0, sp
-addi r5, r0, 0 ;GET
-movi [fp + 0], r5 ;SET
+addi r3, r0, 0 ;GET
+movi [fp + 0], r3 ;SET
 
-movi r5, [fp + 16] ;GET
-movi [fp + 4], r5 ;SET
+movi r3, [fp + 16] ;GET
+movi [fp + 4], r3 ;SET
 
 23_start:
-movi r5, [fp + 4] ;GET
-addi r6, r0, 32768 ;GET
-sub r1, r5, r6
+movi r3, [fp + 4] ;GET
+addi r4, r0, 32768 ;GET
+sub r1, r3, r4
 jc 23_true
 jz 23_false
-addi r5, r0, 1
+addi r3, r0, 1
 jmp 23_end
 23_true:
-addi r5, r0, 0
+addi r3, r0, 0
 jmp 23_end
 23_end:
-sub r5, r5, r0
+sub r3, r3, r0
 jz 23_false
 movi r4, [fp + 4] ;GET
 movi r5, [fp + 20] ;GET
@@ -979,25 +971,25 @@ subi sp, sp, 16
 movi [sp + 12], fp
 movi [sp + 8], ra
 add fp, r0, sp
-addi r5, r0, 0 ;GET_32
-lui r5, 19 ;GET_32
-movi [fp + 0], r5 ;SET
+addi r3, r0, 0 ;GET_32
+lui r3, 19 ;GET_32
+movi [fp + 0], r3 ;SET
 
 
 24_start:
-movi r5, [fp + 16] ;GET
-mvbi r5, [r5 + 0] ;GET
-addi r6, r0, 0 ;GET
-sub r1, r6, r5
+movi r3, [fp + 16] ;GET
+mvbi r3, [r3 + 0] ;GET
+addi r4, r0, 0 ;GET
+sub r1, r4, r3
 jc 24_true
 jz 24_false
-addi r5, r0, 1
+addi r3, r0, 1
 jmp 24_end
 24_true:
-addi r5, r0, 0
+addi r3, r0, 0
 jmp 24_end
 24_end:
-sub r5, r5, r0
+sub r3, r3, r0
 jz 24_false
 movi r4, [fp + 16] ;GET
 mvbi r4, [r4 + 0] ;GET
@@ -1012,17 +1004,15 @@ mvbi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 movi r4, [fp + 16] ;GET
 addi r5, r0, 1 ;GET
 add r2, r0, r5
-add r1, r0, r4
-add r1, r1, r2
-add r4, r0, r1 ;ADD_POINTER
+add r4, r4, r2 ;ADD_POINTER
 
 movi [fp + 16], r4 ;SET
 
@@ -1039,19 +1029,17 @@ subi sp, sp, 8
 movi [sp + 4], fp
 movi [sp + 0], ra
 add fp, r0, sp
-subi sp, sp, 8
-movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 subi sp, sp, 4
-addi r4, r0, 9 ;GET
-movi [sp + 0], r4 ;SET
+movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
+subi sp, sp, 4
+addi r3, r0, 9 ;GET
+movi [sp + 0], r3 ;SET
 ;CALL_PARAM_END
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
 addi sp, sp, 8
 movi ra, [sp + 65528]
@@ -1061,61 +1049,57 @@ jr ra
 _main:
 subi sp, sp, 24
 add fp, r0, sp
-subi sp, sp, 8
-movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 subi sp, sp, 4
-addi r4, r0, 42 ;GET
-movi [sp + 0], r4 ;SET
+movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
+subi sp, sp, 4
+addi r3, r0, 42 ;GET
+movi [sp + 0], r3 ;SET
 ;CALL_PARAM_END
 jal _print_char
 addi sp, sp, 4
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
-addi r4, r0, 3 ;GET
-movi [fp + 0], r4 ;SET
+addi r3, r0, 3 ;GET
+movi [fp + 0], r3 ;SET
 
-addi r4, r0, 2 ;GET
-movi [fp + 4], r4 ;SET
+addi r3, r0, 2 ;GET
+movi [fp + 4], r3 ;SET
 
-addi r4, r0, 1 ;GET
-movi [fp + 8], r4 ;SET
+addi r3, r0, 1 ;GET
+movi [fp + 8], r3 ;SET
 
-addi r4, r0, 0 ;GET
-movi [fp + 12], r4 ;SET
+addi r3, r0, 0 ;GET
+movi [fp + 12], r3 ;SET
 
-subi sp, sp, 8
+subi sp, sp, 4
 movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 jal _cr
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
-addi r4, r0, 0 ;GET
-movi [fp + 16], r4 ;SET
+addi r3, r0, 0 ;GET
+movi [fp + 16], r3 ;SET
 
-addi r4, r0, string_1
-lui r4, _string_hi_adrs ;GET_32
-movi [fp + 20], r4 ;SET
+addi r3, r0, string_0
+lui r3, _string_hi_adrs ;GET_32
+movi [fp + 20], r3 ;SET
 
 25_start:
-movi r4, [fp + 0] ;GET
-addi r5, r0, 32768 ;GET
-sub r1, r4, r5
+movi r3, [fp + 0] ;GET
+addi r4, r0, 32768 ;GET
+sub r1, r3, r4
 jc 25_true
 jz 25_false
-addi r4, r0, 1
+addi r3, r0, 1
 jmp 25_end
 25_true:
-addi r4, r0, 0
+addi r3, r0, 0
 jmp 25_end
 25_end:
-sub r4, r4, r0
+sub r3, r3, r0
 jz 25_false
 addi r4, r0, 0 ;GET
 movi [fp + 16], r4 ;SET
@@ -1150,9 +1134,9 @@ movi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _mod
 addi sp, sp, 8
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 movi [fp + 8], r4 ;SET
 
@@ -1194,28 +1178,24 @@ jmp 28_end
 28_end:
 sub r4, r4, r0
 jz 28_false
-subi sp, sp, 8
-movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 subi sp, sp, 4
-movi r4, [fp + 0] ;GET_MEMORY
-movi [sp + 0], r4 ;SET
+movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
+subi sp, sp, 4
+movi r3, [fp + 0] ;GET_MEMORY
+movi [sp + 0], r3 ;SET
 ;CALL_PARAM_END_A
 jal _print_bcd
 addi sp, sp, 4
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
-subi sp, sp, 8
+subi sp, sp, 4
 movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 jal _tab
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
 movi r4, [fp + 12] ;GET
 addi r5, r0, 1 ;GET
@@ -1235,14 +1215,12 @@ jmp 29_end
 29_end:
 sub r4, r4, r0
 jz 29_false
-subi sp, sp, 8
+subi sp, sp, 4
 movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
-movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 jal _cr
-addi sp, sp, 8
-movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
-add r4, r0, r1 ;RETURN_SET
+addi sp, sp, 4
+add r3, r0, r1 ;RETURN_SET
 
 addi r4, r0, 0 ;GET
 movi [fp + 12], r4 ;SET
@@ -1267,9 +1245,9 @@ subi sp, sp, 8
 movi [sp + 0], r3 ;REGISTER_SAVE_PUSH
 movi [sp + 4], r4 ;REGISTER_SAVE_PUSH
 jal _cr
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 subi sp, sp, 8
@@ -1281,12 +1259,12 @@ movi [sp + 0], r4 ;SET
 ;CALL_PARAM_END_A
 jal _print
 addi sp, sp, 4
-addi sp, sp, 8
 movi r4, [sp + 4] ;REGISTER_SAVE_POP
 movi r3, [sp + 0] ;REGISTER_SAVE_POP
+addi sp, sp, 8
 add r4, r0, r1 ;RETURN_SET
 
 halt
 
-.asciiz string_1 = "Finished!\n"
+.asciiz string_0 = "Finished!\n"
 halt
