@@ -1,0 +1,14 @@
+#include "tiny_stdio.h"
+
+void main() {
+	char *test_str = "Hello world\n";
+	print(test_str);
+	
+	int SPI_data = 176;
+	int SPI_run = 177;
+	int SPI_busy = 178;
+	int IO_base = 1245184;
+	char *IO_ptr;
+	
+	
+}

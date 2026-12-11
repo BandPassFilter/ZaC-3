@@ -417,7 +417,7 @@ int main(int argc, char** argv) {
 
     printf("Argc: %d\n", argc);
 
-    char *input_file_str = "jmp_test.asm";
+    char *input_file_str = "os.asm";
     if (argc > 2) {
         if (strcmp(argv[1], "-b") == 0) {
             boot_program = 1;
@@ -972,7 +972,7 @@ int main(int argc, char** argv) {
         // now that opcodes and operands are decoded, construct the final instruction binary value
         // R-type: OOOO OxAA AAAB BBBB CCCC Cxxx xxxx xxxx
         // I-type: OOOO OxAA AAAB BBBB IIII IIII IIII IIII
-        // J-type: OOOO Oxxx xxxx xxxx JJJJ JJJJ JJJJ JJJJ
+        // J-type: OOOO Oxxx JJJJ JJJJ JJJJ JJJJ JJJJ JJJJ
         opcode = eval_opcode(inst_type, instruction_number, inst_shift);
         int machine_code = 0;
         switch(inst_type) {

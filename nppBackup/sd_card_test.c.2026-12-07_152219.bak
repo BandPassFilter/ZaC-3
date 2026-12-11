@@ -1,0 +1,8 @@
+#include "tiny_stdio.h"
+
+void main() {
+	char *test_str = "Hello world\n";
+	print(test_str);
+	
+	
+}

@@ -10,7 +10,7 @@
 //   Normally in modern C you would use a function pointer, but I don't have function pointers implemented in my C compiler, so I use this
 //   method instead of just making my own special keywords.
 
-#include "emu_bios.h"
+#include "bios.h"
 #include "stdio_os.h"
 
 int get_int(char *shell_buf) {
@@ -67,6 +67,7 @@ void cls() {
     printChar(27);
     printString(esc_vt100);
     printChar(27);
+	printChar(91);
     printChar(72);
 }
 
@@ -124,7 +125,7 @@ int skip_non_space(char *shell_buf, int shell_buf_offset) {
 void dump_command(char *shell_buf, int shell_buf_offset) {
     char *cr = "\n";
     char *space = " ";
-    char *dump_success = "dump command detected\n";
+    //char *dump_success = "dump command detected\n";
     char *offset_str = "shell_buf_offset: ";
     char *debug = 9000000;
     //printString(dump_success);
@@ -183,9 +184,9 @@ void dump_command(char *shell_buf, int shell_buf_offset) {
 }
 
 void write_command(char *shell_buf, int shell_buf_offset) {
-    char *write_str = "write command detected\n";
+    //char *write_str = "write command detected\n";
     char *cr = "\n";
-    printString(write_str);
+    //printString(write_str);
     shell_buf_offset = shell_buf_offset + 1;
     int input_a = 0;
     char current_char = *(shell_buf + shell_buf_offset);
@@ -241,10 +242,10 @@ void write_command(char *shell_buf, int shell_buf_offset) {
 }
 
 void run_command(char *shell_buf, int shell_buf_offset) {
-    char *run_str = "run command detected\n";
+    //char *run_str = "run command detected\n";
     int run_address = 131072;
     //char *debug = 9000000;
-    printString(run_str);
+    //printString(run_str);
     //$run run_address;
     asm("addi r1, r0, 0");
     asm("lui r1, 2");
@@ -377,8 +378,9 @@ int mount_command() {
     char *mount_values_base = getMountValuesBase();
     int *disk_test_buffer_int = getDiskBufferBase();
     char *disk_test_buffer = disk_test_buffer_int;
-    char *output_str = "Disk test\n";
+    //char *output_str = "Disk test\n";
     //printString(output_str);
+	SD_init();
 
 
     diskRead(disk_test_buffer_int, 0);
@@ -929,7 +931,7 @@ int skip_space(char *shell_buf, int shell_buf_offset) {
 
 void reset() {
     char *reset_start = 458752;
-    for (int i = 0; i < 65536; i = i + 1) {
+    for (int i = 0; i < 1024; i = i + 1) {
         *(reset_start + i) = 0;
     }
 }
@@ -950,7 +952,7 @@ void shell() {
 
     char *output_str = "Typed string is: ";
     char *invalid_command_str = "Invalid command\n";
-    char *cr_string = "\ncarriage return\n";
+    //char *cr_string = "\ncarriage return\n";
 	char *shell_buf = 400000;
     char *cr = "\n";
     char space = 32;
@@ -1077,10 +1079,10 @@ void shell() {
 
 void main() {
     asm("addi sys, r0, _system_call");
-    char *x = "\nZaC-3 OS\n";
+    char *x = "\nZaC-3 OS SD-card\n";
     cls();
     printString(x);
     reset();
-    mount_command();
+    //mount_command();
 	shell();
 }

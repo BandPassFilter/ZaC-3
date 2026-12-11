@@ -1,8 +1,15 @@
-//asm(".org 131072");
+asm(".org 131072");
 
-void print_char(char x) {
+void wait_uart(int offset, int value) {
     char *uart = 1245184;
-    *uart = x;
+    while (*(uart + offset) == value) {
+    }
+}
+
+void print_char(char value) {
+    char *uart = 1245184;
+    wait_uart(4, 1);
+    *uart = value;
 }
 
 void print_bcd(int x) {

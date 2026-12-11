@@ -1,0 +1,5 @@
+void main() {
+    char *uart = 1245184;
+    *uart = 49;
+	char *test = "SD-card Hello World\n";
+}

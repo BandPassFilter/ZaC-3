@@ -1,0 +1,19 @@
+#include "tiny_stdio.h"
+
+void main() {
+	char *test_str = "Hello world\n";
+	print(test_str);
+	
+	int IO_base = 1245184;
+	char *SPI_data = IO_base + 176;
+	char *SPI_run = IO_base + 177;
+	char *SPI_busy = IO_base + 178;
+	
+	*(SPI_data) = 10;
+	*(SPI_run) = 1;
+	while (*(SPI_busy) == 1) {
+	}
+	*(SPI_run) = 0;
+	
+	
+}

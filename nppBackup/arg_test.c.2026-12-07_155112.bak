@@ -1,0 +1,4 @@
+#include "tiny_stdio.h"
+
+void main() {
+}

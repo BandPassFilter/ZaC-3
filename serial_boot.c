@@ -71,14 +71,6 @@ int get_hex_int(char c) {
     return number;
 }
 
-void makeUppercase(char character) {
-    int i = 0;
-	if ((character > 96) && (character < 123)) {
-		return character - 32;
-	}
-	return character;
-}
-
 void write_command() {
     char *write_str = "write command detected\n";
     char *cr = "\n";
@@ -159,6 +151,7 @@ void reset() {
     }
 	//*(uart + 512) = 1;
 }
+
 
 void main() {
 	char *uart = 1245184;
